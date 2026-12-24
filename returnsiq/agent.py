@@ -23,9 +23,8 @@ class Answer:
     sources: list[str] = field(default_factory=list)            # chunk ids cited
     retrieved: list[tuple[str, float]] = field(default_factory=list)
     tool_args: dict = field(default_factory=dict)
-    fallback: bool = False 
-             # True when the LLM answer failed verification
-    fallback: bool = False          # True when the LLM answer failed verification
+    fallback: bool = False  # True when the LLM answer failed verification
+             
 
 
 def needs_data(q: str) -> bool:
@@ -40,9 +39,6 @@ def needs_data(q: str) -> bool:
     if re.search(r"customer\s*(?:id|#)?\s*(\d{4,6})", ql):
         return True
     return False
-
-
-
 
 class ReturnsAgent:
     def __init__(self, llm=None, db_path=None, retriever_method: str = "tfidf"):

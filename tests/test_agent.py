@@ -13,4 +13,4 @@ def test_top_products_question_needs_data():
 
 
 def test_customer_question_needs_data():
-        assert needs_data("Would customer 12346 pay the restocking fee?") is True
+    assert needs_data("Would customer 12346 pay the restocking fee?") is True
