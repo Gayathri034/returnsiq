@@ -15,6 +15,8 @@ ROWS = [
     ("10002", "R2", 1, -50.0),
     ("10003", "C1", 0, 100.0),
     ("10003", "R3", 1, -30.0),
+    ("10003", "C2", 0, 100.0),
+    ("10003", "C3", 0, 100.0),
 ]
 
 
@@ -36,8 +38,8 @@ def test_fee_applies_at_25_percent_with_3_orders(db):
 
 def test_no_fee_with_only_2_orders(db):
     result = check_restocking_fee(db, "10002")
-    assert "would NOT apply" in result["summary"]
+    assert "fewer than 3 orders" in result["summary"]
 
 def test_no_fee_when_return_rate_is_low(db):
     result = check_restocking_fee(db, "10003")
-    assert "would NOT apply" in result["summary"]
+    assert "below 20%" in result["summary"]
