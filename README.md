@@ -58,7 +58,7 @@ It ships with an **evaluation suite** that measures retrieval quality, groundedn
 ```bash
 pip install -r requirements.txt
 
-# Uses ../returns-analytics/returns.db from the analytics project by default (or pass --db)
+# Uses ../ecommerce-returns-analytics/returns.db from the analytics project by default (or pass --db)
 python ask.py "How quickly must I report a damaged item?"
 python ask.py "Would customer 12346 pay the restocking fee?"
 python ask.py "What is the return rate in Germany?"

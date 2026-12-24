@@ -25,7 +25,7 @@ def main() -> None:
     p.add_argument("--llm", default="none", choices=["none", "ollama"])
     p.add_argument("--model", default="llama3.2")
     p.add_argument("--retriever", default="tfidf", choices=["tfidf", "dense", "hybrid"])
-    p.add_argument("--db", default=None, help="path to returns.db (defaults to ../returns-analytics/returns.db)")
+    p.add_argument("--db", default=None, help="path to returns.db (defaults to ../ecommerce-returns-analytics/returns.db)")
     a = p.parse_args()
 
     agent = ReturnsAgent(get_llm(a.llm, a.model), a.db, a.retriever)

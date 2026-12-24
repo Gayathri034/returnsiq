@@ -7,7 +7,7 @@ language model cannot invent figures.
 import sqlite3
 from pathlib import Path
 
-DEFAULT_DB = Path(__file__).resolve().parent.parent.parent / "returns-analytics" / "returns.db"
+DEFAULT_DB = Path(__file__).resolve().parent.parent.parent / "ecommerce-returns-analytics" / "returns.db"
 
 # Restocking-fee rule, kept in one place and matching docs/04_restocking_fee.md
 FEE_RATE_THRESHOLD = 0.20
