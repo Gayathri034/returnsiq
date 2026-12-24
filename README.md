@@ -1,4 +1,5 @@
 # ReturnsIQ: An Evaluated Agentic RAG Assistant for E-commerce Returns
+[![Tests](https://github.com/Gayathri034/returnsiq/actions/workflows/tests.yml/badge.svg)](https://github.com/Gayathri034/returnsiq/actions/workflows/tests.yml)
 
 ReturnsIQ answers two kinds of questions a returns team gets every day:
 
@@ -66,7 +67,15 @@ python ask.py                       # interactive mode
 
 python evaluate.py                  # writes eval/report.md
 ```
+### Set up the database
+Policy questions work without a database. For data questions, clone [ecommerce-returns-analytics](https://github.com/Gayathri034/ecommerce-returns-analytics) next to this repo and follow its README to build `returns.db`.
 
+### Run the tests
+```bash
+pip install pytest
+python -m pytest -v
+```
+The tests use a small temporary database, so they don't need the full dataset. GitHub Actions runs them on every push.
 ### Optional: use a free local LLM
 1. Install [Ollama](https://ollama.com) and run `ollama pull llama3.2`.
 2. Add `--llm ollama` to any command, e.g. `python evaluate.py --llm ollama`.
@@ -82,6 +91,8 @@ python evaluate.py --compare-retrievers     # TF-IDF vs dense vs hybrid
 ## Evaluation
 
 `eval/questions.json` holds **30 labeled questions**: 21 policy questions (each with the correct source section and the expected fact), 5 data questions (each with the correct tool), and 4 out-of-scope questions that should be refused.
+tests/                pytest tests for data question detection and the fee rule
+.github/workflows/    runs the tests on every push
 
 **Results (extractive mode, TF-IDF retriever):**
 
