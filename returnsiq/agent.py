@@ -8,6 +8,7 @@ from .retriever import Retriever
 from .tools import TOOLS, ReturnsDB
 
 REFUSAL = "I couldn't find this in the returns policy documents or the available data tools."
+DATA_UNAVAILABLE = "This question needs the returns database, which isn't available right now."
 MIN_RETRIEVAL_SCORE = {"tfidf": 0.10, "dense": 0.35, "hybrid": 0.30}  # below this, refuse
 MIN_QUERY_COVERAGE = 0.5  # refuse if most of the question's key words never appear in the policies
 SUPPORT_THRESHOLD = 0.35  # TF-IDF cosine for a sentence to count as supported by a source
@@ -22,7 +23,25 @@ class Answer:
     sources: list[str] = field(default_factory=list)            # chunk ids cited
     retrieved: list[tuple[str, float]] = field(default_factory=list)
     tool_args: dict = field(default_factory=dict)
+    fallback: bool = False 
+             # True when the LLM answer failed verification
     fallback: bool = False          # True when the LLM answer failed verification
+
+
+def needs_data(q: str) -> bool:
+    """True if the question can only be answered from the database."""
+    ql = q.lower()
+    if "return rate in" in ql:
+        return True
+    if "top" in ql and "product" in ql:
+        return True
+    if "return rate" in ql and any(w in ql for w in ("month", "trend", "over time", "overall", "total")):
+        return True
+    if re.search(r"customer\s*(?:id|#)?\s*(\d{4,6})", ql):
+        return True
+    return False
+
+
 
 
 class ReturnsAgent:
@@ -160,6 +179,8 @@ class ReturnsAgent:
         return Answer(q, "policy_search", text, sources=[top.id], retrieved=retrieved)
 
     def ask(self, q: str) -> Answer:
+        if self.db is None and needs_data(q):
+            return Answer(q, "refused", DATA_UNAVAILABLE)
         route, args = self.route(q)
         if route == "policy_search":
             return self._answer_policy(q)
