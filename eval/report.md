@@ -48,7 +48,7 @@ Mode: LLM = `none`, retriever = `tfidf`. 21 policy, 5 data-tool, and 4 out-of-sc
 | tool | Show the monthly return rate trend. | monthly_return_rate | pass |
 | tool | What are the top 5 returned products? | top_returned_products | pass |
 | tool | What is the return rate in Germany? | country_return_rate | pass |
-| tool | Would customer 12000 be charged the restocking fee? | check_restocking_fee | pass |
+| tool | Would customer 12346 be charged the restocking fee? | check_restocking_fee | pass |
 | out of scope | What is the weather in Seattle today? | refused | pass |
 | out of scope | Who won the last World Cup? | refused | pass |
 | out of scope | What is the warranty period for furniture? | refused | pass |

@@ -33,7 +33,7 @@ class ReturnsDB:
         return [r["country"] for r in self._rows("SELECT DISTINCT country FROM transactions")]
 
     def sample_customer(self) -> str:
-        return self._rows("SELECT customer_id FROM transactions WHERE customer_id IS NOT NULL LIMIT 1")[0]["customer_id"]
+        return self._rows("SELECT customer_id FROM transactions WHERE customer_id IS NOT NULL ORDER BY customer_id LIMIT 1")[0]["customer_id"]
 
 
 SALES = "SUM(CASE WHEN is_return = 0 THEN line_value ELSE 0 END)"
